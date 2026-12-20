@@ -70,11 +70,15 @@ def main() -> None:
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
     result_rows, detail = [], {}
     fitted = {}
+
     for name, pipeline in build_models().items():
-        cv_f1 = cross_val_score(pipeline, X_train, y_train, cv=cv, scoring="f1", n_jobs=1)
+        cv_f1 = cross_val_score(
+            pipeline, X_train, y_train, cv=cv, scoring="f1", n_jobs=1
+        )
         pipeline.fit(X_train, y_train)
         prediction = pipeline.predict(X_test)
         probability = pipeline.predict_proba(X_test)[:, 1]
+
         scores = {
             "accuracy": float(accuracy_score(y_test, prediction)),
             "precision": float(precision_score(y_test, prediction, zero_division=0)),
@@ -84,6 +88,7 @@ def main() -> None:
             "cv_f1_mean": float(cv_f1.mean()),
             "cv_f1_std": float(cv_f1.std()),
         }
+
         result_rows.append({"model": name, **scores})
         detail[name] = {
             **scores,
@@ -94,30 +99,57 @@ def main() -> None:
         }
         fitted[name] = pipeline
 
-    # Pilih dengan rata-rata CV pada data train; holdout tetap untuk evaluasi final.
-    best_name = max(result_rows, key=lambda row: (row["cv_f1_mean"], row["f1"]))["model"]
+    # Pilih model berdasarkan rata-rata CV F1 pada data training.
+    # Holdout test hanya digunakan untuk evaluasi performa akhir.
+    best_name = max(
+        result_rows,
+        key=lambda row: row["cv_f1_mean"]
+    )["model"]
+
     MODELS_DIR.mkdir(exist_ok=True)
     REPORTS_DIR.mkdir(exist_ok=True)
+
     artifact = {
-        "pipeline": fitted[best_name], "model_name": best_name,
-        "features": FEATURES, "target": TARGET,
-        "random_state": RANDOM_STATE, "test_size": 0.2,
-        "training_rows": int(len(X_train)), "test_rows": int(len(X_test)),
+        "pipeline": fitted[best_name],
+        "model_name": best_name,
+        "features": FEATURES,
+        "target": TARGET,
+        "random_state": RANDOM_STATE,
+        "test_size": 0.2,
+        "training_rows": int(len(X_train)),
+        "test_rows": int(len(X_test)),
         "metrics": detail[best_name],
     }
+
     joblib.dump(artifact, MODELS_DIR / "model.joblib")
-    pd.DataFrame(result_rows).to_csv(REPORTS_DIR / "model_comparison.csv", index=False)
+    pd.DataFrame(result_rows).to_csv(
+        REPORTS_DIR / "model_comparison.csv", index=False
+    )
+
     summary = {
         "dataset": "Kaggle Titanic competition train.csv",
-        "rows": int(len(data)), "columns": int(data.shape[1]),
-        "features": FEATURES, "target": TARGET,
-        "split": {"test_size": 0.2, "stratified": True, "random_state": RANDOM_STATE},
-        "selection_rule": "mean 5-fold training CV F1; tie-break by holdout F1",
-        "best_model": best_name, "results": detail,
+        "rows": int(len(data)),
+        "columns": int(data.shape[1]),
+        "features": FEATURES,
+        "target": TARGET,
+        "split": {
+            "test_size": 0.2,
+            "stratified": True,
+            "random_state": RANDOM_STATE,
+        },
+        "selection_rule": (
+            "highest mean 5-fold stratified cross-validation F1 "
+            "on training data"
+        ),
+        "best_model": best_name,
+        "results": detail,
     }
+
     (REPORTS_DIR / "evaluation_summary.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps(summary, indent=2, ensure_ascii=False),
+        encoding="utf-8",
     )
+
     print(pd.DataFrame(result_rows).to_string(index=False))
     print(f"Model terbaik: {best_name}")
 
