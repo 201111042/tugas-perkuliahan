@@ -27,7 +27,7 @@ Angka ini dihasilkan dari run proyek pada split yang ditentukan di atas.
 | Logistic Regression | 0.8045 | 0.7931 | 0.6667 | 0.7244 | 0.8427 | 0.7301 ± 0.0217 |
 | Random Forest | 0.8045 | 0.7576 | 0.7246 | 0.7407 | 0.8350 | 0.7583 ± 0.0288 |
 
-Random Forest terpilih karena F1 holdout lebih tinggi pada split ini (0.7407 dibanding 0.7244). Nilai dan detail confusion matrix tersimpan di `reports/model_comparison.csv` dan `reports/evaluation_summary.json`.
+Random Forest terpilih karena memiliki rata-rata F1 5-fold cross-validation pada data training yang lebih tinggi (0.7583 ± 0.0288 dibanding 0.7301 ± 0.0217). Pada holdout test, F1 Random Forest juga lebih tinggi (0.7407 dibanding 0.7244). Nilai dan detail confusion matrix tersimpan di `reports/model_comparison.csv` dan `reports/evaluation_summary.json`.
 
 ## Instalasi dan menjalankan
 

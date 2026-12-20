@@ -1,6 +1,30 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.streamlit/secrets.toml
 *.log
 data/train.csv
+
+# Local secrets; keep the safe example template trackable.
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/secrets.*
+
+# Virtual environments and tool caches.
+.venv/
+venv/
+env/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Temporary and operating-system files.
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+Thumbs.db
+Desktop.ini
+.DS_Store

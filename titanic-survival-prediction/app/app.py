@@ -13,15 +13,170 @@ DATA_PATH = ROOT / "data" / "train.csv"
 st.set_page_config(page_title="Titanic Survival Prediction", page_icon="⚓", layout="wide")
 st.markdown("""
 <style>
-.stApp {background: linear-gradient(145deg,#07182d 0%,#0c2543 42%,#f4f7fb 42%);}
-[data-testid="stSidebar"] {background:#07182d;}
-[data-testid="stSidebar"] * {color:#edf5ff;}
-.hero {padding:2.2rem 2.5rem; border:1px solid #ffffff30; border-radius:22px;
-background:linear-gradient(115deg,#09213cdd,#174e7bdd); color:white; margin-bottom:1.4rem;}
-.hero h1 {font-size:2.6rem; margin:0; color:white; letter-spacing:.02em;}
-.hero p {font-size:1.05rem; color:#d7eaff; margin:.6rem 0 0;}
-.metric-card {background:white; padding:1rem 1.2rem; border-radius:16px;
-box-shadow:0 8px 26px #09213c12; border:1px solid #e7edf5;}
+:root {
+    --navy: #102a43;
+    --navy-deep: #0b1f33;
+    --blue: #2563a6;
+    --ink: #172b3f;
+    --muted: #526477;
+    --line: #d8e0e8;
+    --surface: #ffffff;
+    --canvas: #f3f6f9;
+}
+
+.stApp { background: var(--canvas); color: var(--ink); }
+[data-testid="stHeader"] { background: rgba(243, 246, 249, .96); }
+[data-testid="stMainBlockContainer"] {
+    max-width: 1200px;
+    padding: 2rem 2.2rem 3rem;
+}
+[data-testid="stAppViewContainer"] { background: var(--canvas); }
+[data-testid="stMain"] *, [data-testid="stSidebar"] * {
+    font-family: "Aptos", "Segoe UI", sans-serif;
+}
+[data-testid="stMain"] { color: var(--ink); }
+[data-testid="stMain"] p, [data-testid="stMain"] li,
+[data-testid="stMain"] label, [data-testid="stMain"] small,
+[data-testid="stMain"] [data-testid="stCaptionContainer"] {
+    color: var(--ink);
+}
+[data-testid="stMain"] h1, [data-testid="stMain"] h2,
+[data-testid="stMain"] h3, [data-testid="stMain"] h4 {
+    color: var(--navy);
+    letter-spacing: -.015em;
+}
+
+[data-testid="stSidebar"] {
+    background: var(--navy-deep);
+    border-right: 1px solid #203850;
+}
+[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3, [data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label, [data-testid="stSidebar"] small,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #f4f7fb !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: .42rem .55rem;
+    margin: .1rem 0;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: #183650;
+    border-color: #37536b;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label p {
+    color: #f4f7fb !important;
+    font-weight: 550;
+}
+
+.hero {
+    padding: 1.9rem 2rem;
+    border: 1px solid #294b69;
+    border-radius: 18px;
+    background: var(--navy);
+    color: #ffffff;
+    margin: .1rem 0 1.5rem;
+    box-shadow: 0 8px 24px rgba(16, 42, 67, .12);
+}
+.hero h1 {
+    font-size: clamp(1.8rem, 3vw, 2.55rem);
+    line-height: 1.16;
+    margin: 0;
+    color: #ffffff !important;
+    letter-spacing: .015em;
+}
+.hero p {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: #e5edf5 !important;
+    margin: .65rem 0 0;
+}
+.metric-card {
+    min-height: 106px;
+    background: var(--surface);
+    padding: 1rem 1.1rem;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(16, 42, 67, .055);
+    border: 1px solid var(--line);
+}
+.metric-card small {
+    color: var(--muted) !important;
+    font-size: .82rem;
+    font-weight: 600;
+}
+.metric-card h3 {
+    color: var(--navy) !important;
+    font-size: clamp(1.08rem, 1.65vw, 1.38rem);
+    line-height: 1.3;
+    margin: .38rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+/* Inputs stay white with dark values across Streamlit's BaseWeb widgets. */
+[data-testid="stMain"] input,
+[data-testid="stMain"] textarea,
+[data-testid="stMain"] [data-baseweb="select"] > div {
+    color: #172b3f !important;
+    background: #ffffff !important;
+    border-color: #aab8c6 !important;
+    border-radius: 8px !important;
+}
+[data-testid="stMain"] input::placeholder,
+[data-testid="stMain"] textarea::placeholder { color: #596b7d !important; }
+[data-baseweb="popover"] *, [role="listbox"] * { color: #172b3f !important; }
+[role="option"] { background: #ffffff !important; }
+[role="option"]:hover { background: #eaf1f7 !important; }
+
+[data-testid="stMain"] button[kind="primary"],
+[data-testid="stMain"] button[kind="secondary"],
+[data-testid="stMain"] button[data-testid="baseButton-primary"] {
+    min-height: 2.7rem;
+    border-radius: 9px;
+    font-weight: 650;
+}
+[data-testid="stMain"] button[kind="primary"] {
+    color: #ffffff !important;
+    background: var(--blue) !important;
+    border: 1px solid var(--blue) !important;
+}
+[data-testid="stMain"] button[kind="primary"]:hover {
+    background: #174d83 !important;
+    border-color: #174d83 !important;
+}
+[data-testid="stMain"] button[kind="secondary"] {
+    color: var(--navy) !important;
+    background: #ffffff !important;
+    border: 1px solid #aab8c6 !important;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+[data-testid="stExpander"] {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+[data-testid="stAlert"] { border-radius: 10px; }
+[data-testid="stMetric"] {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: .8rem 1rem;
+}
+[data-testid="stMetricLabel"], [data-testid="stMetricValue"] { color: var(--navy) !important; }
+
+@media (max-width: 760px) {
+    [data-testid="stMainBlockContainer"] { padding: 1.1rem 1rem 2rem; }
+    .hero { padding: 1.35rem 1.25rem; border-radius: 14px; }
+    .hero p { font-size: .97rem; }
+    .metric-card { min-height: 90px; padding: .8rem; }
+}
 </style>
 """, unsafe_allow_html=True)
 
