@@ -1,0 +1,116 @@
+{
+  "dataset": "Kaggle Titanic competition train.csv",
+  "rows": 891,
+  "columns": 12,
+  "features": [
+    "Age",
+    "SibSp",
+    "Parch",
+    "Fare",
+    "Pclass",
+    "Sex",
+    "Embarked"
+  ],
+  "target": "Survived",
+  "split": {
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42
+  },
+  "selection_rule": "mean 5-fold training CV F1; tie-break by holdout F1",
+  "best_model": "Random Forest",
+  "results": {
+    "Logistic Regression": {
+      "accuracy": 0.8044692737430168,
+      "precision": 0.7931034482758621,
+      "recall": 0.6666666666666666,
+      "f1": 0.7244094488188977,
+      "roc_auc": 0.8426877470355731,
+      "cv_f1_mean": 0.7301078941445914,
+      "cv_f1_std": 0.02173218045883258,
+      "confusion_matrix": [
+        [
+          98,
+          12
+        ],
+        [
+          23,
+          46
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8099173553719008,
+          "recall": 0.8909090909090909,
+          "f1-score": 0.8484848484848485,
+          "support": 110.0
+        },
+        "1": {
+          "precision": 0.7931034482758621,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.7244094488188977,
+          "support": 69.0
+        },
+        "accuracy": 0.8044692737430168,
+        "macro avg": {
+          "precision": 0.8015104018238814,
+          "recall": 0.7787878787878788,
+          "f1-score": 0.7864471486518732,
+          "support": 179.0
+        },
+        "weighted avg": {
+          "precision": 0.8034360168823663,
+          "recall": 0.8044692737430168,
+          "f1-score": 0.8006569011275826,
+          "support": 179.0
+        }
+      }
+    },
+    "Random Forest": {
+      "accuracy": 0.8044692737430168,
+      "precision": 0.7575757575757576,
+      "recall": 0.7246376811594203,
+      "f1": 0.7407407407407407,
+      "roc_auc": 0.8350461133069829,
+      "cv_f1_mean": 0.7583025961129237,
+      "cv_f1_std": 0.02876207959603887,
+      "confusion_matrix": [
+        [
+          94,
+          16
+        ],
+        [
+          19,
+          50
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.831858407079646,
+          "recall": 0.8545454545454545,
+          "f1-score": 0.8430493273542601,
+          "support": 110.0
+        },
+        "1": {
+          "precision": 0.7575757575757576,
+          "recall": 0.7246376811594203,
+          "f1-score": 0.7407407407407407,
+          "support": 69.0
+        },
+        "accuracy": 0.8044692737430168,
+        "macro avg": {
+          "precision": 0.7947170823277018,
+          "recall": 0.7895915678524374,
+          "f1-score": 0.7918950340475004,
+          "support": 179.0
+        },
+        "weighted avg": {
+          "precision": 0.8032243131368064,
+          "recall": 0.8044692737430168,
+          "f1-score": 0.8036119392183224,
+          "support": 179.0
+        }
+      }
+    }
+  }
+}
