@@ -17,7 +17,7 @@
     "stratified": true,
     "random_state": 42
   },
-  "selection_rule": "mean 5-fold training CV F1; tie-break by holdout F1",
+  "selection_rule": "highest mean 5-fold stratified cross-validation F1 on training data",
   "best_model": "Random Forest",
   "results": {
     "Logistic Regression": {
